@@ -1,0 +1,8 @@
+services:
+  commit-signal:
+    image: commit-signal:local
+    build:
+      context: .
+      args:
+        VITE_BASE: ${VITE_BASE:-./}
+        VITE_REPO_URL: ${VITE_REPO_URL:-https://github.com/firice/commit-signal}

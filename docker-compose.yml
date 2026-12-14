@@ -1,0 +1,13 @@
+services:
+  commit-signal:
+    image: ghcr.io/${IMAGE_OWNER:-firice}/commit-signal:${IMAGE_TAG:-latest}
+    container_name: commit-signal
+    ports:
+      - "${COMMIT_SIGNAL_PORT:-8080}:80"
+    restart: unless-stopped
+    healthcheck:
+      test: ["CMD-SHELL", "wget -q -O - http://127.0.0.1/healthz | grep -q ok"]
+      interval: 30s
+      timeout: 5s
+      retries: 3
+      start_period: 5s

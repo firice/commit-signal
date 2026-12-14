@@ -1,0 +1,22 @@
+{
+  "name": "commit-signal",
+  "version": "1.0.0",
+  "private": false,
+  "description": "纯前端从公开 GitHub 数据中整理提交邮箱线索",
+  "type": "module",
+  "packageManager": "pnpm@9.15.5",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/firice/commit-signal.git"
+  },
+  "homepage": "https://github.com/firice/commit-signal",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "preview": "vite preview"
+  },
+  "devDependencies": {
+    "vite": "^6.1.0"
+  }
+}
