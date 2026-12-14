@@ -35,6 +35,9 @@ jobs:
         run: pnpm build
       - name: Configure Pages
         uses: actions/configure-pages@v5
+        with:
+          # 首次运行时自动创建 Pages 站点（Source = GitHub Actions）
+          enablement: true
       - name: Upload artifact
         uses: actions/upload-pages-artifact@v3
         with:
