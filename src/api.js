@@ -1,5 +1,4 @@
 const API_BASE = 'https://api.github.com';
-const API_VERSION = '2022-11-28';
 
 export class ApiError extends Error {
   constructor(message, status, headers, payload) { super(message); this.name = 'ApiError'; this.status = status; this.headers = headers; this.payload = payload; }
@@ -12,8 +11,9 @@ export function createGitHubClient({ getToken, onRate, getSignal }) {
     const cached = method === 'GET' ? cache.get(path) : null;
     if (cached && Date.now() - cached.time < 5 * 60 * 1000) return cached.value;
     const headers = new Headers(options.headers || {});
+    // 只用 CORS 安全列表内的请求头，未带 Token 时浏览器不会发预检，
+    // 代理或边缘节点掐掉 OPTIONS 也不会影响查询。API 默认用当前稳定版本。
     headers.set('Accept', 'application/vnd.github+json');
-    headers.set('X-GitHub-Api-Version', API_VERSION);
     const token = getToken?.();
     if (token) headers.set('Authorization', `Bearer ${token}`);
     let body = options.body;
@@ -88,7 +88,9 @@ export function formatDate(value) { if (!value) return '—'; const date = new D
 export function formatReset(value) { return value ? formatDate(Number(value) * 1000) : '稍后'; }
 export function escapeHtml(value) { return String(value ?? '').replace(/[&<>"']/g, (char) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[char])); }
 export function apiErrorMessage(error, rate, hasToken) {
-  if (error?.name === 'AbortError') return '查询已取消。'; if (!(error instanceof ApiError)) return error?.message || '查询失败，请稍后重试。';
+  if (error?.name === 'AbortError') return '查询已取消。';
+  if (error instanceof TypeError) return '浏览器没有拿到响应：CORS 预检被代理、扩展或网络拦截，也可能是连接中断。关掉代理后重试，或换一个网络。';
+  if (!(error instanceof ApiError)) return error?.message || '查询失败，请稍后重试。';
   const remaining = error.headers?.get?.('x-ratelimit-remaining'); const reset = error.headers?.get?.('x-ratelimit-reset');
   if (error.status === 404) return '资源不存在，或仓库/用户为私有且当前 Token 无权访问。';
   if (error.status === 401) return 'Token 无效或已过期，请检查后重新保存。';
