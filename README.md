@@ -11,8 +11,11 @@
 [![image](https://img.shields.io/badge/ghcr.io-image-4f8cff?style=flat-square&logo=docker&logoColor=white)](https://github.com/firice/commit-signal/pkgs/container/commit-signal)
 [![platform](https://img.shields.io/badge/platform-amd64%20%7C%20arm64-lightgrey?style=flat-square)](https://github.com/firice/commit-signal/pkgs/container/commit-signal)
 [![linux.do](https://img.shields.io/badge/community-linux.do-0f172a?style=flat-square)](https://linux.do)
+[![pages](https://img.shields.io/badge/demo-online-34d399?style=flat-square)](https://firice.github.io/commit-signal/)
 
 ![首页](docs/preview-home.jpg)
+
+在线版：<https://firice.github.io/commit-signal/>，开箱就能查，不用自己部署。
 
 五种数据入口：仓库提交、用户公开事件、提交搜索、Pull Request 提交、GraphQL 默认分支历史。
 读到的邮箱会去重、按提交次数排序，标出来源和最近提交时间，GitHub 隐私邮箱单独打标。
@@ -94,10 +97,12 @@ Token 只写进当前浏览器的 `localStorage`，只发给 `api.github.com`，
 结果适合做公开数据审计、整理贡献者信息和核对历史身份。
 请只用于合法用途，遵守 GitHub 条款和收件人的隐私预期——它不是用来群发邮件的名单。
 
-## 可选：发布到 GitHub Pages
+## 自己部署
 
-仓库里带了 `.github/workflows/deploy-pages.yml`。在仓库 **Settings → Pages** 把 Source 设成 **GitHub Actions**，
-然后在 Actions 里手动跑一次 **Deploy CommitSignal to GitHub Pages**，就会发布到 `https://<用户名>.github.io/commit-signal/`。
+仓库自带的 `.github/workflows/deploy-pages.yml` 会在每次推 `main` 后自动发布到 GitHub Pages，
+首次运行时还会自己把 Pages 站点建好（`configure-pages` 的 `enablement: true`），不用先去 Settings 点一遍。
+
+想放到自己的域名或子目录，直接拿 `dist/` 丢过去就行——构建产物用的是相对路径。
 
 ## Star 曲线
 
