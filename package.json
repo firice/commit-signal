@@ -5,7 +5,7 @@
   "description": "纯前端从公开 GitHub 数据中整理提交邮箱线索",
   "type": "module",
   "packageManager": "pnpm@9.15.5",
-  "license": "MIT",
+  "license": "SEE LICENSE IN LICENSE",
   "repository": {
     "type": "git",
     "url": "git+https://github.com/firice/commit-signal.git"

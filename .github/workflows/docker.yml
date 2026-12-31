@@ -52,7 +52,7 @@ jobs:
           labels: |
             org.opencontainers.image.title=CommitSignal
             org.opencontainers.image.description=Static analyzer for public GitHub commit emails
-            org.opencontainers.image.licenses=MIT
+            org.opencontainers.image.licenses=LicenseRef-MITNC-1.1
             org.opencontainers.image.source=https://github.com/${{ github.repository }}
 
       - name: Build and push

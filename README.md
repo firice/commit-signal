@@ -127,4 +127,4 @@ Token 只写进当前浏览器的 `localStorage`，只发给 `api.github.com`，
 
 ## 许可证
 
-MIT License，可自由使用、修改、商用，保留版权声明即可。详见 [LICENSE](LICENSE)。
+MITNC-1.1（MIT + No Capture）源码可用条款，不属于 OSI 开源许可证。详见 [LICENSE](LICENSE)。
